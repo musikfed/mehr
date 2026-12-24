@@ -3,6 +3,9 @@
   "last_search_utc": "2026-12-24T11:19:11Z",
   "next_search_utc": "2026-12-24T18:17:00Z",
   "frequency": 2,
+  "actions_budget": {
+    "status": "unknown"
+  },
   "counts": {
     "found": 65,
     "filtered": 56,
@@ -22,8 +25,20 @@
       }
     }
   ],
+  "daily": [
+    {
+      "day": "2026-12-24",
+      "cycles": 1,
+      "counts": {
+        "found": 65,
+        "filtered": 56,
+        "skipped": 9,
+        "queued": 0,
+        "sent": 0
+      }
+    }
+  ],
   "queue_count": 10,
-  "confirmed_total": 0,
   "reasons": {
     "FILTERED_CARD": 56,
     "PREVIOUSLY_REPORTED_OR_RESERVED": 8,
@@ -60,20 +75,8 @@
       "count": null
     }
   },
+  "confirmed_total": 0,
   "cycle_status": "ok",
   "mail_status": "accepted",
-  "mode": "report_only",
-  "daily": [
-    {
-      "day": "2026-12-24",
-      "cycles": 1,
-      "counts": {
-        "found": 65,
-        "filtered": 56,
-        "skipped": 9,
-        "queued": 0,
-        "sent": 0
-      }
-    }
-  ]
+  "mode": "report_only"
 }
