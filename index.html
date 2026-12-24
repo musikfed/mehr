@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MyHR · Панель управления</title>
+<title>MyHR · Аналитика</title>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#0b1528;--panel:#13223a;--line:#294364;--accent:#79b9ff;--muted:#a9bbd4;--text:#eaf1fa}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172d4a,var(--bg) 60%);color:var(--text);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
@@ -14,7 +14,7 @@ main{width:min(980px,100%);margin:0 auto;padding:32px 18px 48px}header{margin-bo
 
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.controls label{display:block;color:var(--muted);font-size:.9rem;margin-bottom:6px}.control-input{width:100%;background:#0b1528;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}.btn{border:0;cursor:pointer;width:100%;font:inherit;font-weight:650}.btn:disabled{opacity:.5;cursor:not-allowed}.small-link{font-size:.85rem;color:var(--accent);display:inline-block;margin-top:8px}.donuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}.donut-panel{border:1px solid var(--line);border-radius:12px;padding:16px;background:#0d1b31}.donut{width:132px;height:132px;border-radius:50%;margin:12px auto;position:relative;background:#35445d;display:grid;place-items:center}.donut::after{content:"";position:absolute;inset:23px;background:#0d1b31;border-radius:50%}.donut b{position:relative;z-index:1;font-size:1.75rem;color:var(--text)}.donut-legend{list-style:none;padding:0;margin:8px 0 0}.donut-legend li{display:flex;justify-content:space-between;font-size:.86rem;padding:5px 0;border-bottom:1px solid var(--line);gap:10px}.donut-legend span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--swatch);border-radius:2px;margin-right:6px}.daily-kpis{display:flex;flex-wrap:wrap;gap:12px}.daily-kpis span{padding:9px 12px;background:#0d1b31;border-radius:8px;color:var(--muted)}.daily-kpis b{color:var(--text)}.control-status{margin:12px 0;color:var(--accent)}
 </style></head>
-<body><main><header><span>Инженерный ассистент · приватные действия</span><h1>MyHR</h1><p>Поиск вакансий, отчёты и управление расписанием.</p></header>
+<body><main><header><span>Инженерный ассистент · аналитика</span><h1>MyHR</h1><p>Поиск вакансий и аналитика. Подробный отчёт приходит на почту.</p></header>
 <div id="statusline" class="statusline" role="status">Загрузка обезличенного статуса…</div>
 <section class="kpis" aria-label="Последний цикл">
 <div class="kpi"><b id="found">—</b><small>Найдено уникальных</small></div>
@@ -25,20 +25,11 @@ main{width:min(980px,100%);margin:0 auto;padding:32px 18px 48px}header{margin-bo
 <div class="kpi sent"><b id="confirmed_total">—</b><small>Подтверждённые MyHR всего</small></div>
 </section>
 <div class="meta"><span>Последний поиск: <strong id="last_search">—</strong></span><span>Следующий: <strong id="next_search">—</strong></span><span>Частота: <strong id="frequency">—</strong></span><span>В очереди: <strong id="queue_count">—</strong></span></div>
-<section class="section" aria-label="Прямое управление">
-<h2>Прямое управление MyHR</h2>
-<p>Для запуска без перехода в Actions нужен ограниченный GitHub fine-grained token только для приватного MyHR (Actions: read/write). Он используется только в этой вкладке, не сохраняется и не отправляется на сайт mehr.</p>
-<div class="controls">
-<div><label for="control-token">Одноразовое подключение управления</label><input id="control-token" class="control-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><button id="connect-control" class="btn secondary" type="button">Подключить</button><button id="lock-control" class="btn secondary" type="button" disabled>Отключить токен</button><a class="small-link" href="https://github.com/settings/personal-access-tokens/new">Создать ограниченный токен в GitHub</a></div>
-<div><label>Поиск по запросу</label><button id="run-search" class="btn" type="button" disabled>Запустить поиск сейчас</button><p class="note">Поиск не переносит плановый срок. Результат в почте и на витрине.</p><a class="small-link" href="https://github.com/musikfed/myhr/actions/workflows/hh-session.yml">Резерв: GitHub Actions</a></div>
-<div><label for="frequency-select">Частота поиска</label><select id="frequency-select" class="control-input"><option value="0">0 — пауза</option><option value="1">1 раз в сутки</option><option value="2" selected>2 раза в сутки</option><option value="3">3 раза в сутки</option><option value="4">4 раза в сутки</option></select><button id="save-frequency" class="btn" type="button" disabled>Применить частоту</button><a class="small-link" href="https://github.com/musikfed/myhr/actions/workflows/hh-schedule.yml">Резерв: GitHub Actions</a></div>
-</div>
-<p class="control-status" role="status" id="control-status">Управление отключено. Токен не сохраняется; сессия блокируется через 10 минут.</p>
-<button id="check-run" class="btn secondary" type="button" disabled>Проверить статус последней команды</button>
-</section>
-<section class="grid" aria-label="Отчёты">
-<article class="card"><div><h2>Отчёты</h2><p>Полные результаты, названия вакансий и списки работодателей доступны только в приватном MyHR.</p></div><a class="btn secondary" href="https://github.com/musikfed/myhr/actions/workflows/hh-session.yml">Открыть отчёты</a></article>
-<article class="card"><div><h2>Контроль отклика</h2><p>Проверка конкретной вакансии и резюме. Реальная отправка требует подтверждения.</p></div><a class="btn secondary" href="https://github.com/musikfed/myhr/actions/workflows/hh-apply-one.yml">Открыть пилот</a></article>
+<section class="section" aria-label="Поиск и частота">
+<h2>Поиск и частота</h2>
+<p id="budget-status" role="status">Адаптивный режим: данные о лимите GitHub не подтверждены.</p>
+<div class="split"><a id="run-search" class="btn" href="https://github.com/musikfed/myhr/actions/workflows/hh-session.yml">Поиск сейчас</a><a id="frequency-action" class="btn secondary" href="https://github.com/musikfed/myhr/actions/workflows/hh-schedule.yml">Частота поиска</a></div>
+<p class="note">Запуск и настройка открываются в авторизованном GitHub. Режим report отправляет отчёт на почту и обновляет витрину. Адаптивный режим: 2 поиска в день, при малом остатке — 1, при исчерпании — пауза.</p>
 </section>
 <section class="section"><h2>Круговые диаграммы</h2><div class="donuts">
 <div class="donut-panel"><h3>Поисковый цикл</h3><div id="search-donut" class="donut"><b id="search-donut-total">—</b></div><ul id="search-donut-legend" class="donut-legend"></ul></div>
@@ -58,8 +49,8 @@ main{width:min(980px,100%);margin:0 auto;padding:32px 18px 48px}header{margin-bo
 <div class="signal-grid"><div class="kpi"><b id="at_least_7">—</b><small>Ожидание ≥7 дней</small></div><div class="kpi"><b id="at_least_14">—</b><small>Ожидание ≥14 дней</small></div><div class="kpi"><b id="at_least_30">—</b><small>🐢 Черепашки ≥30 дней</small></div></div>
 <div class="meta"><span>Эхо-ответы без приглашения: <strong id="echo_count">нет проверенных данных</strong></span></div>
 <p class="note" id="waiting_scope">Только подтверждённые статусы и видимые даты карточек. Список компаний — в закрытом отчёте.</p></section>
-<section class="section"><h2>Пресеты (МСК)</h2><table><thead><tr><th>В сутки</th><th>Время</th></tr></thead><tbody><tr><td>0</td><td>Пауза</td></tr><tr><td>1</td><td>09:17</td></tr><tr><td>2 (по умолчанию)</td><td>09:17 · 21:17</td></tr><tr><td>3</td><td>09:17 · 15:17 · 21:17</td></tr><tr><td>4</td><td>09:17 · 13:17 · 17:17 · 21:17</td></tr></tbody></table></section>
-<p class="note">Панель не хранит токены, пароли, данные резюме или содержание отчётов. Действия выполняются в приватном репозитории после входа в GitHub. <a style="color:var(--accent)" href="https://github.com/musikfed/myhr/blob/job-state/state/state.json">Текущее состояние</a>.</p>
+
+<p class="note">На витрине только обезличенная статистика. Подробности остаются в приватном отчёте.</p>
 </main>
 <script>
 "use strict";
@@ -76,7 +67,6 @@ let cursor=0;const segments=[];for(const x of entries){const value=n(x.value);if
 $(id).style.background=segments.length?"conic-gradient("+segments.join(",")+")":"#35445d";
 $(legendId).replaceChildren();for(const x of entries){const li=el("li");const label=el("span","",x.label);label.style.setProperty("--swatch",x.color);li.append(label,el("b","",String(n(x.value))));$(legendId).append(li)}
 }
-let selectedFrequencyInitialized=false;
 function show(data){
 if(data.schema_version!==1)throw Error("schema");
 const counts=data.counts||{};for(const k of keys)$(k).textContent=n(counts[k]);
@@ -84,9 +74,11 @@ for(const k of ["queue_count","confirmed_total"])$(k).textContent=n(data[k]);
 $("last_search").textContent=fmt(data.last_search_utc);
 $("next_search").textContent=data.frequency===0?"Пауза":fmt(data.next_search_utc);
 $("frequency").textContent=Number.isInteger(data.frequency)&&data.frequency>=0&&data.frequency<=4?data.frequency+" в сутки":"—";
-if(!selectedFrequencyInitialized&&Number.isInteger(data.frequency)&&data.frequency>=0&&data.frequency<=4){$("frequency-select").value=String(data.frequency);selectedFrequencyInitialized=true}
 donut("search-donut","search-donut-total","search-donut-legend",[{label:"Отфильтровано",value:counts.filtered,color:palette.filtered},{label:"Пропущено",value:counts.skipped,color:palette.skipped},{label:"Подтверждённые",value:counts.sent,color:palette.sent}]);
 const sample=data.employer_outcomes?.status_sample||{};donut("outcome-donut","outcome-donut-total","outcome-donut-legend",[{label:"Отказали",value:sample.rejected,color:palette.rejected},{label:"Пригласили",value:sample.invited,color:palette.invited},{label:"Ждём решения",value:sample.pending,color:palette.pending},{label:"Неизвестно",value:sample.unknown,color:palette.unknown}]);
+const budget=data.actions_budget||{};const budgetLabels={normal:"Лимит GitHub: нормальный · 2 поиска в сутки",low:"Мало времени GitHub Actions · 1 поиск в сутки",exhausted:"Часы на GitHub закончены. Поиск приостановлен.",unknown:"Остаток времени GitHub не подтверждён."};
+$("budget-status").textContent=budgetLabels[budget.status]||budgetLabels.unknown;
+for(const id of ["run-search","frequency-action"]){const a=$(id);if(budget.status==="exhausted"){a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.style.opacity=".5"}else{a.href=id==="run-search"?"https://github.com/musikfed/myhr/actions/workflows/hh-session.yml":"https://github.com/musikfed/myhr/actions/workflows/hh-schedule.yml";a.removeAttribute("aria-disabled");a.style.opacity=""}}
 const daily=Array.isArray(data.daily)?data.daily.slice(-90):[];const aggregate={cycles:0,found:0,filtered:0,skipped:0,queued:0,sent:0};for(const day of daily){aggregate.cycles+=n(day?.cycles);for(const k of keys)aggregate[k]+=n(day?.counts?.[k])}
 $("daily-summary").replaceChildren();for(const [k,label] of [["cycles","Циклов"],["found","Найдено"],["filtered","Фильтр"],["skipped","Пропущено"],["queued","Черновики"],["sent","Отправлено"]]){const e=el("span","",label+" ");e.append(el("b","",String(aggregate[k])));$("daily-summary").append(e)}
 $("statusline").textContent="MyHR: "+(data.mode==="report_only"?"поиск и отчёты, автоотклики не активны":"статус неизвестен")+" · цикл: "+(data.cycle_status==="ok"?"успешен":data.cycle_status==="attention"?"требует внимания":"нет данных")+" · почта: "+(data.mail_status==="accepted"?"принято":data.mail_status==="attention"?"требует внимания":"нет данных");
@@ -102,21 +94,5 @@ $("waiting_scope").textContent=waiting.verified===true?"Проверено "+n(w
 }
 async function loadStatus(){try{const r=await fetch("./status.json",{cache:"no-store",credentials:"omit"});if(!r.ok)throw Error("http");show(await r.json())}catch(e){$("statusline").textContent="Не удалось обновить публичный статус. Проверьте приватный отчёт MyHR."}}
 loadStatus();setInterval(loadStatus,60000);
-// The access token lives in this page's JS memory only; never in a public
-// file, URL, storage, output, or request to a server other than api.github.com.
-let authToken="",lockTimer=null,busy=false,lastCommand=null;
-const gh="https://api.github.com/repos/musikfed/myhr/actions/workflows/";
-const allowed=new Set(["hh-session.yml","hh-schedule.yml"]);
-function controls(){const connected=!!authToken;$("run-search").disabled=!connected||busy;$("save-frequency").disabled=!connected||busy;$("check-run").disabled=!connected||busy||!lastCommand;$("lock-control").disabled=!connected}
-function lock(){authToken="";lastCommand=null;clearTimeout(lockTimer);$("control-token").value="";$("control-status").textContent="Управление отключено. Токен удалён из памяти вкладки.";controls()}
-function extend(){clearTimeout(lockTimer);lockTimer=setTimeout(lock,600000)}
-async function githubRequest(workflow,suffix,method="GET",body){if(!allowed.has(workflow)||!authToken)throw Error("locked");const headers={Accept:"application/vnd.github+json",Authorization:"Bearer "+authToken};if(body!==undefined)headers["Content-Type"]="application/json";return fetch(gh+workflow+suffix,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:"omit",redirect:"error",cache:"no-store",referrerPolicy:"no-referrer"})}
-$("connect-control").addEventListener("click",async()=>{if(busy)return;const value=$("control-token").value.trim();$("control-token").value="";if(!value.startsWith("github_pat_")){$("control-status").textContent="Нужен fine-grained GitHub PAT, не классический токен.";return}authToken=value;busy=true;controls();try{const r=await githubRequest("hh-session.yml","");if(!r.ok){const code=r.status;lock();$("control-status").textContent="GitHub не подтвердил доступ: HTTP "+code;return}const data=await r.json();if(data.state!=="active")throw Error("inactive");$("control-status").textContent="Подключено к приватному MyHR. Блокировка через 10 минут без действий.";extend()}catch(e){lock();$("control-status").textContent="Не удалось подтвердить доступ GitHub."}finally{busy=false;controls()}});
-$("lock-control").addEventListener("click",lock);
-async function dispatch(workflow,inputs){if(busy||!authToken)return;busy=true;controls();extend();try{const started=Date.now();const r=await githubRequest(workflow,"/dispatches","POST",{ref:"main",inputs});if(r.status===204||r.status===200){lastCommand={workflow,started};$("control-status").textContent="GitHub принял команду. Это ещё не подтверждение завершения."}else{$("control-status").textContent="Команда не принята: HTTP "+r.status+". Повтор автоматически не выполняется."}}catch(e){$("control-status").textContent="Результат отправки команды неизвестен. Проверьте статус, не повторяйте вслепую."}finally{busy=false;controls();loadStatus()}}
-$("run-search").addEventListener("click",()=>dispatch("hh-session.yml",{mode:"report"}));
-$("save-frequency").addEventListener("click",()=>{const v=$("frequency-select").value;if(/^[0-4]$/.test(v))dispatch("hh-schedule.yml",{frequency:v})});
-$("check-run").addEventListener("click",async()=>{if(!lastCommand||busy)return;busy=true;controls();extend();try{const r=await githubRequest(lastCommand.workflow,"/runs?per_page=8");if(!r.ok){$("control-status").textContent="Не удалось получить статус: HTTP "+r.status;return}const data=await r.json();const arr=Array.isArray(data.workflow_runs)?data.workflow_runs:[];const found=arr.find(x=>x.event==="workflow_dispatch"&&Date.parse(x.created_at)>=lastCommand.started-5000);if(!found){$("control-status").textContent="Запуск ещё не появился в GitHub. Проверьте позже.";return}const states={queued:"в очереди",in_progress:"выполняется",completed:"завершён"},results={success:"успешно",failure:"ошибка",cancelled:"отменён",skipped:"пропущен"};$("control-status").textContent="Последняя команда: "+(states[found.status]||"статус неизвестен")+(found.status==="completed"?" ("+(results[found.conclusion]||"неизвестный результат")+")":"");loadStatus()}catch(e){$("control-status").textContent="Проверка статуса не удалась."}finally{busy=false;controls()}});
-window.addEventListener("pagehide",()=>{authToken="";clearTimeout(lockTimer)});controls();
 </script>
 </body></html>
