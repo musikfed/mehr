@@ -4,7 +4,7 @@
   "next_search_utc": "2026-12-24T18:17:00Z",
   "frequency": 2,
   "actions_budget": {
-    "status": "unknown"
+    "status": "normal"
   },
   "counts": {
     "found": 65,
