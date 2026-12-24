@@ -39,15 +39,15 @@ header{background:#fff;border-bottom:1px solid var(--line);border-left:6px solid
 <div class="legend"><span style="--swatch:#666b78">Отфильтровано</span><span style="--swatch:#e1a329">Пропущено</span><span style="--swatch:#168249">Подтверждено</span></div><div id="history" class="bars"><p>Нет данных</p></div></section>
 <div class="split">
 <section class="section"><h3>Причины пропусков</h3><p>Уникальные вакансии последнего цикла.</p><ul class="reason-list" id="reasons"><li>Нет данных</li></ul></section>
-<section class="section"><h3>Сигналы для проверки вакансий</h3><div class="signal-grid">
-<div class="kpi"><b id="repeat_groups">—</b><small>Повторные группы</small></div>
+<section class="section"><h3>Признаки возможных витринных вакансий</h3><div class="signal-grid">
+<div class="kpi"><b id="repeat_groups">—</b><small>Регулярные перепубликации</small></div>
 <div class="kpi"><b id="long_lived">—</b><small>Наблюдались ≥21 дня</small></div>
 <div class="kpi"><b id="external_application">—</b><small>Внешние отклики</small></div>
-</div><p class="note warn">Повторные объявления и длительная публикация — признаки для проверки, не доказательство фиктивности.</p></section>
+</div><p class="note warn">Три и более разных объявления одной компании на одну должность; наблюдение от 21 дня. Это признаки для проверки, не доказательство фиктивности. Счётчики откликов и просмотров при наличии — в приватном отчёте.</p></section>
 </div>
 <section class="section"><h3>Реакции работодателей</h3><p>Реальные отказы и приглашения отдельно от фильтров MyHR.</p><div class="meta"><span>Отказы: <strong id="rejected">нет проверенных данных</strong></span><span>Приглашения: <strong id="invited">нет проверенных данных</strong></span><span>Категория «Все»: <strong id="all_visible_category">—</strong></span></div>
 <div class="signal-grid"><div class="kpi"><b id="at_least_7">—</b><small>Ожидание ≥7 дней</small></div><div class="kpi"><b id="at_least_14">—</b><small>Ожидание ≥14 дней</small></div><div class="kpi"><b id="at_least_30">—</b><small>🐢 Черепашки ≥30 дней</small></div></div>
-<div class="meta"><span>Эхо-ответы без приглашения: <strong id="echo_count">нет проверенных данных</strong></span></div>
+<div class="meta"><span>🤝 Доброходы · формальный ответ без приглашения: <strong id="echo_count">нет проверенных данных</strong></span></div>
 <p class="note" id="waiting_scope">Только подтверждённые статусы и видимые даты карточек. Список компаний — в закрытом отчёте.</p></section>
 
 <p class="note">На витрине только обезличенная статистика. Подробности остаются в приватном отчёте.</p>
@@ -90,9 +90,10 @@ for(const k of ["repeat_groups","long_lived","external_application"])$(k).textCo
 for(const k of ["rejected","invited","all_visible_category"])$(k).textContent=data.employer_outcomes?.verified===true&&Number.isInteger(data.employer_outcomes[k])?String(n(data.employer_outcomes[k])):"нет проверенных данных";
 const echo=data.employer_outcomes?.echo_replies||{};$("echo_count").textContent=Number.isInteger(echo.count)&&n(echo.verified_previews)>0?String(n(echo.count))+" (из "+n(echo.verified_previews)+" видимых ответов)":"нет проверенных данных";
 const waiting=data.employer_outcomes?.waiting||{};for(const k of ["at_least_7","at_least_14","at_least_30"])$(k).textContent=waiting.verified===true&&Number.isInteger(waiting[k])?String(n(waiting[k])):"—";
-$("waiting_scope").textContent=waiting.verified===true?"Проверено "+n(waiting.observed_rows)+" карточек, ожидающих с распознанной датой: "+n(waiting.pending_dated_rows)+". "+(waiting.complete?"Просмотрена категория полностью.":"Выборка, не вся история.")+" Дата карточки не гарантирует дату отклика. Список компаний — в закрытом отчёте.":"Нет подтверждённых пар статуса и даты. Список компаний остаётся в закрытом отчёте.";
+$("waiting_scope").textContent=waiting.verified===true?"Проверено "+n(waiting.observed_rows)+" карточек, ожидающих с распознанной датой: "+n(waiting.pending_dated_rows)+". "+(waiting.complete?"Просмотрена категория полностью.":"Выборка, не вся история.")+" Дата карточки не гарантирует дату отклика. Доброходы считаются только по явно видимым сообщениям работодателя. Список компаний — в закрытом отчёте.":"Нет подтверждённых пар статуса и даты. Список компаний остаётся в закрытом отчёте.";
 }
 async function loadStatus(){try{const r=await fetch("./status.json",{cache:"no-store",credentials:"omit"});if(!r.ok)throw Error("http");show(await r.json())}catch(e){$("statusline").textContent="Не удалось обновить публичный статус. Проверьте приватный отчёт MyHR."}}
 loadStatus();setInterval(loadStatus,60000);
 </script>
 </body></html>
+
