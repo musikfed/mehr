@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "last_search_utc": "2026-12-24T11:19:11Z",
+  "next_search_utc": "2026-12-24T18:17:00Z",
+  "frequency": 2,
+  "counts": {
+    "found": 65,
+    "filtered": 56,
+    "skipped": 9,
+    "queued": 0,
+    "sent": 0
+  },
+  "history": [
+    {
+      "cycle_utc": "2026-12-24T11:19:11Z",
+      "counts": {
+        "found": 65,
+        "filtered": 56,
+        "skipped": 9,
+        "queued": 0,
+        "sent": 0
+      }
+    }
+  ],
+  "queue_count": 10,
+  "confirmed_total": 0,
+  "reasons": {
+    "FILTERED_CARD": 56,
+    "PREVIOUSLY_REPORTED_OR_RESERVED": 8,
+    "ALREADY_RESPONDED": 1
+  },
+  "signals": {
+    "repeat_groups": 0,
+    "long_lived": 0,
+    "external_application": 0
+  },
+  "employer_outcomes": {
+    "verified": false,
+    "rejected": null,
+    "invited": null
+  },
+  "cycle_status": "ok",
+  "mail_status": "accepted",
+  "mode": "report_only"
+}
