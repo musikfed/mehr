@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyHR · Панель управления</title>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<style>
+:root{color-scheme:dark;--bg:#0b1528;--panel:#13223a;--line:#294364;--accent:#79b9ff;--muted:#a9bbd4;--text:#eaf1fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172d4a,var(--bg) 60%);color:var(--text);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+main{width:min(980px,100%);margin:0 auto;padding:32px 18px 48px}header{margin-bottom:26px}header span{font-size:.77rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}h1{font-size:clamp(2rem,4vw,3rem);margin:.1em 0}h2{font-size:1.15rem;margin:0 0 10px}p{margin:0 0 14px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:190px}
+.btn{display:block;text-decoration:none;text-align:center;font-weight:650;color:#0b1528;background:var(--accent);padding:11px 14px;border-radius:9px;margin-top:8px}.btn:hover,.btn:focus-visible{background:#a5d1ff;outline:2px solid #fff;outline-offset:3px}.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}.secondary:hover{color:#0b1528}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.section{margin-top:24px;padding:20px;border:1px solid var(--line);background:var(--panel);border-radius:16px}.note{font-size:.86rem;color:var(--muted);margin:20px 2px 0}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0 24px}.kpi{padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.kpi b{display:block;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;color:var(--accent)}.kpi small{display:block;color:var(--muted);font-size:.84rem;margin-top:8px}.kpi.sent b{color:#8ce5b1}.meta{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem;color:var(--muted);margin:0 0 15px}.meta strong{color:var(--text)}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.section h3{margin:0 0 6px;font-size:1.1rem}.bars{display:grid;gap:11px}.row{display:grid;grid-template-columns:minmax(90px,130px) 1fr auto;align-items:center;gap:10px;font-size:.84rem}.track{height:13px;border-radius:6px;overflow:hidden;background:#24344a;display:flex}.track i{display:block;height:100%}.filtered{background:#657c9b}.skipped{background:#79b9ff}.sentseg{background:#8ce5b1}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:15px 0}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--swatch)}.signal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.signal-grid .kpi{padding:10px}.signal-grid b{font-size:1.6rem}.warn{color:#f3bd75}.statusline{border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--muted);font-size:.9rem}.reason-list{list-style:none;padding:0;margin:0}.reason-list li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}.reason-list b{color:var(--accent)}@media(max-width:500px){.signal-grid{grid-template-columns:1fr}.row{grid-template-columns:92px 1fr 30px}.kpi{padding:12px}}
+</style></head>
+<body><main><header><span>Инженерный ассистент · приватные действия</span><h1>MyHR</h1><p>Поиск вакансий, отчёты и управление расписанием.</p></header>
+<div id="statusline" class="statusline" role="status">Загрузка обезличенного статуса…</div>
+<section class="kpis" aria-label="Последний цикл">
+<div class="kpi"><b id="found">—</b><small>Найдено уникальных</small></div>
+<div class="kpi"><b id="filtered">—</b><small>Отфильтровано</small></div>
+<div class="kpi"><b id="skipped">—</b><small>Не отправлено</small></div>
+<div class="kpi"><b id="queued">—</b><small>Новых черновиков</small></div>
+<div class="kpi sent"><b id="sent">—</b><small>Подтверждённые в цикле</small></div>
+<div class="kpi sent"><b id="confirmed_total">—</b><small>Подтверждённые MyHR всего</small></div>
+</section>
+<div class="meta"><span>Последний поиск: <strong id="last_search">—</strong></span><span>Следующий: <strong id="next_search">—</strong></span><span>Частота: <strong id="frequency">—</strong></span><span>В очереди: <strong id="queue_count">—</strong></span></div>
+<section class="grid" aria-label="Управление">
+<article class="card"><div><h2>Поиск сейчас</h2><p>Запуск вне графика. В GitHub выберите Run workflow → main → report. Отчёт приходит на почту, включая нулевой результат.</p></div><a class="btn" href="https://github.com/musikfed/myhr/actions/workflows/hh-session.yml">Запустить поиск</a></article>
+<article class="card"><div><h2>Частота поиска</h2><p>В GitHub выберите частоту от 0 до 4 в сутки. Пауза не отключает ручной поиск.</p></div><a class="btn" href="https://github.com/musikfed/myhr/actions/workflows/hh-schedule.yml">Настроить частоту</a></article>
+<article class="card"><div><h2>Отчёты</h2><p>Результаты, счётчики, причины пропусков и подтверждённые отклики в Summary каждого запуска.</p></div><a class="btn secondary" href="https://github.com/musikfed/myhr/actions/workflows/hh-session.yml">Открыть историю</a></article>
+<article class="card"><div><h2>Контроль отклика</h2><p>Проверка конкретной вакансии и резюме. Реальная отправка только с подтверждением.</p></div><a class="btn secondary" href="https://github.com/musikfed/myhr/actions/workflows/hh-apply-one.yml">Открыть пилот</a></article>
+</section>
+<section class="section" aria-label="Аналитика"><h2>Динамика поисковых циклов</h2><p>До 30 последних фактически сохранённых циклов. Черновики не считаются откликами.</p>
+<div class="legend"><span style="--swatch:#657c9b">Отфильтровано</span><span style="--swatch:#79b9ff">Пропущено</span><span style="--swatch:#8ce5b1">Подтверждено</span></div><div id="history" class="bars"><p>Нет данных</p></div></section>
+<div class="split">
+<section class="section"><h3>Причины пропусков</h3><p>Уникальные вакансии последнего цикла.</p><ul class="reason-list" id="reasons"><li>Нет данных</li></ul></section>
+<section class="section"><h3>Сигналы для проверки вакансий</h3><div class="signal-grid">
+<div class="kpi"><b id="repeat_groups">—</b><small>Повторные группы</small></div>
+<div class="kpi"><b id="long_lived">—</b><small>Наблюдались ≥21 дня</small></div>
+<div class="kpi"><b id="external_application">—</b><small>Внешние отклики</small></div>
+</div><p class="note warn">Повторные объявления и длительная публикация — признаки для проверки, не доказательство фиктивности.</p></section>
+</div>
+<section class="section"><h3>Реакции работодателей</h3><p>Реальные отказы и приглашения отдельно от фильтров MyHR.</p><div class="meta"><span>Отказы: <strong id="rejected">нет проверенных данных</strong></span><span>Приглашения: <strong id="invited">нет проверенных данных</strong></span></div></section>
+<section class="section"><h2>Пресеты (МСК)</h2><table><thead><tr><th>В сутки</th><th>Время</th></tr></thead><tbody><tr><td>0</td><td>Пауза</td></tr><tr><td>1</td><td>09:17</td></tr><tr><td>2 (по умолчанию)</td><td>09:17 · 21:17</td></tr><tr><td>3</td><td>09:17 · 15:17 · 21:17</td></tr><tr><td>4</td><td>09:17 · 13:17 · 17:17 · 21:17</td></tr></tbody></table></section>
+<p class="note">Панель не хранит токены, пароли, данные резюме или содержание отчётов. Действия выполняются в приватном репозитории после входа в GitHub. <a style="color:var(--accent)" href="https://github.com/musikfed/myhr/blob/job-state/state/state.json">Текущее состояние</a>.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const n=v=>Number.isSafeInteger(v)&&v>=0&&v<=1000000?v:0;
+const fmt=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v)&&!isNaN(Date.parse(v))?new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow",dateStyle:"short",timeStyle:"short"}).format(new Date(v))+" МСК":"—";
+const keys=["found","filtered","skipped","queued","sent"];
+const labels={FILTERED_CARD:"Не соответствует фильтрам",PREVIOUSLY_REPORTED_OR_RESERVED:"Уже в истории или очереди",PROFILE_CAP_OR_DUPLICATE_SELECTION:"Лимит профиля или дубль",ALREADY_RESPONDED:"Отклик уже есть",UNAVAILABLE:"Недоступна",ARCHIVED:"Архив",DESCRIPTION_NOT_RECOGNIZED:"Описание не распознано",OFFICE_REQUIREMENT:"Требуется офис",KUBERNETES_HEAVY:"Углублённый Kubernetes",NO_AI_RELEVANCE:"Нет AI-релевантности",EXTERNAL_APPLICATION:"Внешняя ссылка",QUEUED_AWAITING_APPROVAL:"Черновик, не отправлен"};
+function el(tag,cls,content){const a=document.createElement(tag);if(cls)a.className=cls;if(content!==undefined)a.textContent=content;return a}
+function show(data){
+if(data.schema_version!==1)throw Error("schema");
+const counts=data.counts||{};for(const k of keys)$(k).textContent=n(counts[k]);
+for(const k of ["queue_count","confirmed_total"])$(k).textContent=n(data[k]);
+$("last_search").textContent=fmt(data.last_search_utc);
+$("next_search").textContent=data.frequency===0?"Пауза":fmt(data.next_search_utc);
+$("frequency").textContent=Number.isInteger(data.frequency)&&data.frequency>=0&&data.frequency<=4?data.frequency+" в сутки":"—";
+$("statusline").textContent="MyHR: "+(data.mode==="report_only"?"поиск и отчёты, автоотклики не активны":"статус неизвестен")+" · цикл: "+(data.cycle_status==="ok"?"успешен":data.cycle_status==="attention"?"требует внимания":"нет данных")+" · почта: "+(data.mail_status==="accepted"?"принято":data.mail_status==="attention"?"требует внимания":"нет данных");
+const hist=Array.isArray(data.history)?data.history.slice(-30):[];const max=Math.max(1,...hist.map(row=>n(row?.counts?.found)));$("history").replaceChildren();
+for(const row of hist){if(!row||!row.counts)continue;const c=row.counts;const r=el("div","row");r.append(el("span","",fmt(row.cycle_utc).replace(" МСК","")));const track=el("div","track");track.setAttribute("aria-label","Найдено "+n(c.found)+", отфильтровано "+n(c.filtered)+", пропущено "+n(c.skipped)+", отправлено "+n(c.sent));for(const [k,cls] of [["filtered","filtered"],["skipped","skipped"],["sent","sentseg"]]){const seg=el("i",cls);seg.style.width=Math.min(100,n(c[k])/max*100)+"%";track.append(seg)}r.append(track,el("span","",String(n(c.found))));$("history").append(r)}
+if(!$("history").children.length)$("history").append(el("p","","Нет данных"));
+$("reasons").replaceChildren();for(const [k,label] of Object.entries(labels)){const count=n(data.reasons?.[k]);if(count){const row=el("li");row.append(el("span","",label),el("b","",String(count)));$("reasons").append(row)}}if(!$("reasons").children.length)$("reasons").append(el("li","","Нет данных"));
+for(const k of ["repeat_groups","long_lived","external_application"])$(k).textContent=n(data.signals?.[k]);
+for(const k of ["rejected","invited"])$(k).textContent=data.employer_outcomes?.verified===true&&Number.isInteger(data.employer_outcomes[k])?String(n(data.employer_outcomes[k])):"нет проверенных данных";
+}
+async function loadStatus(){try{const r=await fetch("./status.json",{cache:"no-store",credentials:"omit"});if(!r.ok)throw Error("http");show(await r.json())}catch(e){$("statusline").textContent="Не удалось обновить публичный статус. Проверьте приватный отчёт MyHR."}}
+loadStatus();setInterval(loadStatus,60000);
+</script>
+</body></html>
