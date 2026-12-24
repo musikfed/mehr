@@ -35,11 +35,45 @@
     "external_application": 0
   },
   "employer_outcomes": {
-    "verified": false,
-    "rejected": null,
-    "invited": null
+    "verified": true,
+    "rejected": 53,
+    "invited": null,
+    "all_visible_category": 118,
+    "status_sample": {
+      "observed": 20,
+      "rejected": 11,
+      "invited": 0,
+      "pending": 8,
+      "unknown": 1
+    },
+    "waiting": {
+      "verified": true,
+      "observed_rows": 20,
+      "pending_dated_rows": 8,
+      "complete": false,
+      "at_least_7": 4,
+      "at_least_14": 0,
+      "at_least_30": 0
+    },
+    "echo_replies": {
+      "verified_previews": 0,
+      "count": null
+    }
   },
   "cycle_status": "ok",
   "mail_status": "accepted",
-  "mode": "report_only"
+  "mode": "report_only",
+  "daily": [
+    {
+      "day": "2026-12-24",
+      "cycles": 1,
+      "counts": {
+        "found": 65,
+        "filtered": 56,
+        "skipped": 9,
+        "queued": 0,
+        "sent": 0
+      }
+    }
+  ]
 }
