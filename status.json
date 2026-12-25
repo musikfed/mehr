@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "last_search_utc": "2026-12-24T11:19:11Z",
+  "last_search_utc": "2026-12-25T10:53:12Z",
   "next_search_utc": "2026-12-24T18:17:00Z",
   "frequency": 2,
   "actions_budget": {
     "status": "normal"
   },
   "counts": {
-    "found": 65,
-    "filtered": 56,
-    "skipped": 9,
-    "queued": 0,
+    "found": 68,
+    "filtered": 58,
+    "skipped": 10,
+    "queued": 1,
     "sent": 0
   },
   "history": [
@@ -21,6 +21,16 @@
         "filtered": 56,
         "skipped": 9,
         "queued": 0,
+        "sent": 0
+      }
+    },
+    {
+      "cycle_utc": "2026-12-25T10:53:12Z",
+      "counts": {
+        "found": 68,
+        "filtered": 58,
+        "skipped": 10,
+        "queued": 1,
         "sent": 0
       }
     }
@@ -36,12 +46,24 @@
         "queued": 0,
         "sent": 0
       }
+    },
+    {
+      "day": "2026-12-25",
+      "cycles": 1,
+      "counts": {
+        "found": 68,
+        "filtered": 58,
+        "skipped": 10,
+        "queued": 1,
+        "sent": 0
+      }
     }
   ],
-  "queue_count": 10,
+  "queue_count": 11,
   "reasons": {
-    "FILTERED_CARD": 56,
+    "FILTERED_CARD": 58,
     "PREVIOUSLY_REPORTED_OR_RESERVED": 8,
+    "QUEUED_AWAITING_APPROVAL": 1,
     "ALREADY_RESPONDED": 1
   },
   "signals": {
@@ -51,9 +73,9 @@
   },
   "employer_outcomes": {
     "verified": true,
-    "rejected": 53,
+    "rejected": 52,
     "invited": null,
-    "all_visible_category": 118,
+    "all_visible_category": 112,
     "status_sample": {
       "observed": 20,
       "rejected": 11,
@@ -66,7 +88,7 @@
       "observed_rows": 20,
       "pending_dated_rows": 8,
       "complete": false,
-      "at_least_7": 4,
+      "at_least_7": 5,
       "at_least_14": 0,
       "at_least_30": 0
     },
@@ -85,21 +107,21 @@
     "limit_minutes": 2000,
     "used_minutes": 627,
     "remaining_minutes": 1373,
-    "percent": 31.3,
-    "reset_utc": "2027-01-01T00:00:00Z",
-    "forecast": "not_expected",
-    "forecast_utc": null,
     "history_minutes": 71,
     "raw_paid_job_minutes": 71,
     "free_job_minutes": 415,
-    "calibrated": true,
     "repositories": 44,
     "repositories_checked": 44,
     "runs": 167,
     "jobs": 248,
     "retry_jobs": 1,
     "unknown_runner_jobs": 0,
-    "complete": true,
-    "checked_utc": "2026-12-25T06:06:54.435Z"
+    "percent": 31.3,
+    "reset_utc": "2027-01-01T00:00:00Z",
+    "forecast": "not_expected",
+    "forecast_utc": null,
+    "checked_utc": "2026-12-25T06:06:54.435Z",
+    "calibrated": true,
+    "complete": true
   }
 }
