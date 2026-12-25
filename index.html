@@ -24,7 +24,7 @@ header{background:#fff;border-bottom:1px solid var(--line);border-left:6px solid
 <div class="kpi sent"><b id="sent">—</b><small>Подтверждённые в цикле</small></div>
 <div class="kpi sent"><b id="confirmed_total">—</b><small>Подтверждённые MyHR всего</small></div>
 </section>
-<div class="mini-summary" aria-label="Что означают цифры"><strong>Краткий разбор последнего поиска</strong><p id="cycle-explanation">Ожидаем данные.</p><p class="note">Подробный список компаний и вакансий, ссылки и причины — в закрытой HTML/PDF-брошюре на почте. Черновики и очередь не считаются отправленными откликами.</p></div>
+<div class="mini-summary" aria-label="Что означают цифры"><strong>Краткий разбор последнего поиска</strong><p id="cycle-explanation">Ожидаем данные.</p><p id="competition-summary">Конкуренция: нет проверенных счётчиков.</p><p class="note">Подробный список компаний и вакансий, ссылки и причины — в закрытой HTML/PDF-брошюре на почте. Черновики и очередь не считаются отправленными откликами.</p></div>
 <div class="meta"><span>Последний поиск: <strong id="last_search">—</strong></span><span>Следующий: <strong id="next_search">—</strong></span><span>Частота: <strong id="frequency">—</strong></span><span>В очереди: <strong id="queue_count">—</strong></span></div>
 <section class="section" aria-label="Поиск и частота">
 <h2>Поиск и частота</h2>
@@ -89,6 +89,7 @@ const sample=data.employer_outcomes?.status_sample||{};donut("outcome-donut","ou
 const budget=data.actions_budget||{};const budgetLabels={normal:"Лимит GitHub: нормальный · 2 поиска в сутки",low:"Мало времени GitHub Actions · 1 поиск в сутки",exhausted:"Часы на GitHub закончены. Поиск приостановлен.",unknown:"Остаток времени GitHub не подтверждён."};
 $("budget-status").textContent=budgetLabels[budget.status]||budgetLabels.unknown;
 for(const id of ["run-search","frequency-action"]){const a=$(id);if(budget.status==="exhausted"){a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.style.opacity=".5"}else{a.href=id==="run-search"?"https://github.com/musikfed/myhr/actions/workflows/hh-session.yml":"https://github.com/musikfed/myhr/actions/workflows/hh-schedule.yml";a.removeAttribute("aria-disabled");a.style.opacity=""}}
+const comp=data.competition||{};const fmtComp=(k,label)=>{const x=comp[k]||{};return label+": "+(Number.isInteger(x.observed)&&x.observed>0&&Number.isFinite(x.median)&&Number.isInteger(x.maximum)?"измерено "+x.observed+" из "+n(comp.sample_size)+", медиана "+x.median.toLocaleString("ru-RU")+", максимум "+x.maximum.toLocaleString("ru-RU"):"нет проверенных данных")};$("competition-summary").textContent="Конкуренция · "+fmtComp("responses_total","уже откликнулись")+"; "+fmtComp("viewing_now","смотрят сейчас")+". "+(n(comp.sample_size)>0?"Только видимая выборка.":"");
 const rr=data.reasons||{};
 const reasonParts=Object.entries(labels).filter(([k])=>n(rr[k])>0).map(([k,label])=>n(rr[k])+" — "+label.toLowerCase());
 $("cycle-explanation").textContent=reasonParts.length?reasonParts.join("; ")+".": "Подробные причины ещё не получены.";
