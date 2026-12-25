@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_search_utc": "2026-12-25T10:53:12Z",
-  "next_search_utc": "2026-12-24T18:17:00Z",
+  "next_search_utc": "2026-12-25T18:17:00Z",
   "frequency": 2,
   "actions_budget": {
     "status": "normal"
@@ -66,6 +66,35 @@
     "QUEUED_AWAITING_APPROVAL": 1,
     "ALREADY_RESPONDED": 1
   },
+  "competition": {
+    "sample_size": 68,
+    "responses_total": {
+      "observed": 0,
+      "median": null,
+      "maximum": null
+    },
+    "viewing_now": {
+      "observed": 0,
+      "median": null,
+      "maximum": null
+    }
+  },
+  "competition_history": [
+    {
+      "cycle_utc": "2026-12-25T10:53:12Z",
+      "sample_size": 68,
+      "responses_total": {
+        "observed": 0,
+        "median": null,
+        "maximum": null
+      },
+      "viewing_now": {
+        "observed": 0,
+        "median": null,
+        "maximum": null
+      }
+    }
+  ],
   "signals": {
     "repeat_groups": 0,
     "long_lived": 0,
@@ -76,6 +105,43 @@
     "rejected": 52,
     "invited": null,
     "all_visible_category": 112,
+    "all_responses": null,
+    "combined_responses_invites": null,
+    "invitation_analytics": {
+      "observed_rows": 0,
+      "unidentified_rows": 0,
+      "own_response_verified": null,
+      "invited_observed": null,
+      "origin": null,
+      "sender": null,
+      "scope": null
+    },
+    "echo_replies": {
+      "verified_previews": 0,
+      "count": null
+    },
+    "closed_vacancies": {
+      "observed_rows": 0,
+      "verified_previews": 0,
+      "count": null,
+      "employer_closed": 0,
+      "archive_only": 0
+    },
+    "refusal_reasons": {
+      "observed_rows": 0,
+      "verified_previews": 0,
+      "count": null,
+      "counts": {
+        "position_closed": 0,
+        "another_candidate": 0,
+        "skills_experience": 0,
+        "salary": 0,
+        "work_format": 0,
+        "generic_refusal": 0,
+        "other_explicit": 0,
+        "reason_unavailable": 0
+      }
+    },
     "status_sample": {
       "observed": 20,
       "rejected": 11,
@@ -91,12 +157,9 @@
       "at_least_7": 5,
       "at_least_14": 0,
       "at_least_30": 0
-    },
-    "echo_replies": {
-      "verified_previews": 0,
-      "count": null
     }
   },
+  "outcome_history": [],
   "confirmed_total": 0,
   "cycle_status": "ok",
   "mail_status": "accepted",
@@ -118,9 +181,9 @@
     "unknown_runner_jobs": 0,
     "percent": 31.3,
     "reset_utc": "2027-01-01T00:00:00Z",
-    "forecast": "not_expected",
     "forecast_utc": null,
     "checked_utc": "2026-12-25T06:06:54.435Z",
+    "forecast": "not_expected",
     "calibrated": true,
     "complete": true
   }
