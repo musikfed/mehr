@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
   "last_search_utc": "2026-12-26T07:38:43Z",
-  "next_search_utc": "2026-12-26T18:17:00Z",
   "frequency": 2,
   "actions_budget": {
     "status": "normal"
@@ -13,6 +12,17 @@
     "queued": 17,
     "sent": 0
   },
+  "queue_count": 28,
+  "confirmed_total": 0,
+  "cycle_status": "ok",
+  "mail_status": "accepted",
+  "mode": "report_only",
+  "signals": {
+    "repeat_groups": 0,
+    "long_lived": 0,
+    "external_application": 0
+  },
+  "next_search_utc": null,
   "history": [
     {
       "cycle_utc": "2026-12-24T11:19:11Z",
@@ -90,15 +100,6 @@
       }
     }
   ],
-  "queue_count": 28,
-  "reasons": {
-    "FILTERED_CARD": 29,
-    "PREVIOUSLY_REPORTED_OR_RESERVED": 8,
-    "PROFILE_CAP_OR_DUPLICATE_SELECTION": 19,
-    "ALREADY_RESPONDED": 2,
-    "KUBERNETES_HEAVY": 2,
-    "QUEUED_AWAITING_APPROVAL": 17
-  },
   "competition": {
     "sample_size": 77,
     "responses_total": {
@@ -114,7 +115,6 @@
   },
   "competition_history": [
     {
-      "cycle_utc": "2026-12-25T10:53:12Z",
       "sample_size": 68,
       "responses_total": {
         "observed": 0,
@@ -125,10 +125,10 @@
         "observed": 0,
         "median": null,
         "maximum": null
-      }
+      },
+      "cycle_utc": "2026-12-25T10:53:12Z"
     },
     {
-      "cycle_utc": "2026-12-25T12:20:39Z",
       "sample_size": 67,
       "responses_total": {
         "observed": 0,
@@ -139,10 +139,10 @@
         "observed": 0,
         "median": null,
         "maximum": null
-      }
+      },
+      "cycle_utc": "2026-12-25T12:20:39Z"
     },
     {
-      "cycle_utc": "2026-12-26T07:38:43Z",
       "sample_size": 77,
       "responses_total": {
         "observed": 0,
@@ -153,13 +153,31 @@
         "observed": 0,
         "median": null,
         "maximum": null
-      }
+      },
+      "cycle_utc": "2026-12-26T07:38:43Z"
     }
   ],
-  "signals": {
-    "repeat_groups": 0,
-    "long_lived": 0,
-    "external_application": 0
+  "outcome_history": [
+    {
+      "cycle_utc": "2026-12-25T12:20:39Z",
+      "all_responses": null,
+      "rejected": 52,
+      "invited": null
+    },
+    {
+      "cycle_utc": "2026-12-26T07:38:43Z",
+      "all_responses": null,
+      "rejected": 51,
+      "invited": null
+    }
+  ],
+  "reasons": {
+    "FILTERED_CARD": 29,
+    "PREVIOUSLY_REPORTED_OR_RESERVED": 8,
+    "PROFILE_CAP_OR_DUPLICATE_SELECTION": 19,
+    "ALREADY_RESPONDED": 2,
+    "KUBERNETES_HEAVY": 2,
+    "QUEUED_AWAITING_APPROVAL": 17
   },
   "employer_outcomes": {
     "verified": true,
@@ -168,23 +186,6 @@
     "all_visible_category": 113,
     "all_responses": null,
     "combined_responses_invites": null,
-    "invitation_analytics": {
-      "observed_rows": 20,
-      "unidentified_rows": 0,
-      "own_response_verified": null,
-      "invited_observed": 0,
-      "origin": {
-        "direct": 0,
-        "after_application": 0,
-        "unknown": 0
-      },
-      "sender": {
-        "bot": 0,
-        "human": 0,
-        "unknown": 0
-      },
-      "scope": "verified_hh_cards_and_read_chats"
-    },
     "echo_replies": {
       "verified_previews": 0,
       "count": null
@@ -226,26 +227,25 @@
       "at_least_7": 5,
       "at_least_14": 0,
       "at_least_30": 0
+    },
+    "invitation_analytics": {
+      "observed_rows": 20,
+      "unidentified_rows": 0,
+      "own_response_verified": null,
+      "invited_observed": 0,
+      "scope": "verified_hh_cards_and_read_chats",
+      "origin": {
+        "direct": 0,
+        "after_application": 0,
+        "unknown": 0
+      },
+      "sender": {
+        "bot": 0,
+        "human": 0,
+        "unknown": 0
+      }
     }
   },
-  "outcome_history": [
-    {
-      "cycle_utc": "2026-12-25T12:20:39Z",
-      "all_responses": null,
-      "rejected": 52,
-      "invited": null
-    },
-    {
-      "cycle_utc": "2026-12-26T07:38:43Z",
-      "all_responses": null,
-      "rejected": 51,
-      "invited": null
-    }
-  ],
-  "confirmed_total": 0,
-  "cycle_status": "ok",
-  "mail_status": "accepted",
-  "mode": "report_only",
   "actions_usage": {
     "estimated": true,
     "period": "2026-12",
