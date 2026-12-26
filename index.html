@@ -37,11 +37,12 @@ header{background:#fff;border-bottom:1px solid var(--line);border-left:6px solid
 <p id="budget-coverage" class="budget-foot">Расчёт по времени jobs, стандартному Linux x64 и месячному лимиту. Публичные стандартные runner’ы бесплатны. Данных пока нет.</p>
 </div>
 <div class="split"><a id="run-search" class="btn" href="https://github.com/musikfed/myhr/actions/workflows/hh-session.yml">Поиск сейчас</a><a id="frequency-action" class="btn secondary" href="https://github.com/musikfed/myhr/actions/workflows/hh-schedule.yml">Частота поиска</a></div>
-<p class="note">Запуск и настройка открываются в авторизованном GitHub. По умолчанию report_apply выполняет поиск, безопасную попытку подходящего отклика и отчёт; report выполняет только поиск и отчёт. Адаптивный режим: 2 поиска в день, при малом остатке — 1, при исчерпании — пауза.</p>
+<p class="note">Запуск и настройка открываются в авторизованном GitHub. В Run workflow выбери действие report_apply (отклик + отчёт) или report (только отчёт), затем work_scope: all, remote, hybrid, office или part_time. По расписанию доступны все разрешённые форматы. Адаптивный режим: 2 поиска в день, при малом остатке — 1, при исчерпании — пауза.</p>
 </section>
 <section class="section"><h2>Круговые диаграммы</h2><div class="donuts">
 <div class="donut-panel"><h3>Поисковый цикл</h3><div id="search-donut" class="donut"><b id="search-donut-total">—</b></div><ul id="search-donut-legend" class="donut-legend"></ul></div>
 <div class="donut-panel"><h3>Статусы просмотренных карточек HH</h3><div id="outcome-donut" class="donut"><b id="outcome-donut-total">—</b></div><ul id="outcome-donut-legend" class="donut-legend"></ul><p class="note">Выборка карточек, не обязательно вся история.</p></div></div></section>
+<section class="section" aria-label="Формат и занятость"><h2>Формат работы и занятость</h2><p>Формат и занятость считаются отдельно. Только подтверждённые HH отклики являются отправленными.</p><div class="split"><div class="donut-panel"><h3>Формат</h3><ul class="reason-list" id="work-formats"><li>Нет данных</li></ul></div><div class="donut-panel"><h3>Занятость</h3><ul class="reason-list" id="work-employment"><li>Нет данных</li></ul></div></div><p class="note">В каждой строке: найдено · в очереди за цикл · подтверждено за цикл / всего. Неизвестный формат не приписывается к удалёнке или офису.</p></section>
 <section class="section"><h2>Статистика за 90 дней</h2><p>Суммы по циклам: одна вакансия может встречаться в разных циклах. История сохраняется отдельно от технических логов.</p><div class="daily-kpis" id="daily-summary">Нет данных</div></section>
 <section class="section" aria-label="Аналитика"><h2>Динамика поисковых циклов</h2><p>До 30 последних фактически сохранённых циклов. Черновики не считаются откликами.</p>
 <div class="legend"><span style="--swatch:#666b78">Отфильтровано</span><span style="--swatch:#e1a329">Пропущено</span><span style="--swatch:#168249">Подтверждено</span></div><div id="history" class="bars"><p>Нет данных</p></div></section>
@@ -71,7 +72,7 @@ const $=id=>document.getElementById(id);
 const n=v=>Number.isSafeInteger(v)&&v>=0&&v<=1000000?v:0;
 const fmt=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v)&&!isNaN(Date.parse(v))?new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow",dateStyle:"short",timeStyle:"short"}).format(new Date(v))+" МСК":"—";
 const keys=["found","filtered","skipped","queued","sent"];
-const labels={FILTERED_CARD:"Не соответствует фильтрам",PREVIOUSLY_REPORTED_OR_RESERVED:"Уже в истории или очереди",PROFILE_CAP_OR_DUPLICATE_SELECTION:"Лимит профиля или дубль",ALREADY_RESPONDED:"Отклик уже есть",UNAVAILABLE:"Недоступна",ARCHIVED:"Архив",DESCRIPTION_NOT_RECOGNIZED:"Описание не распознано",OFFICE_REQUIREMENT:"Требуется офис",KUBERNETES_HEAVY:"Углублённый Kubernetes",NO_AI_RELEVANCE:"Нет AI-релевантности",EXTERNAL_APPLICATION:"Внешняя ссылка",QUEUED_AWAITING_APPROVAL:"Черновик, не отправлен"};
+const labels={FILTERED_CARD:"Не соответствует фильтрам",PREVIOUSLY_REPORTED_OR_RESERVED:"Уже в истории или очереди",PROFILE_CAP_OR_DUPLICATE_SELECTION:"Лимит профиля или дубль",ALREADY_RESPONDED:"Отклик уже есть",UNAVAILABLE:"Недоступна",ARCHIVED:"Архив",DESCRIPTION_NOT_RECOGNIZED:"Описание не распознано",OFFICE_REQUIREMENT:"Требуется офис",KUBERNETES_HEAVY:"Углублённый Kubernetes",NO_AI_RELEVANCE:"Нет AI-релевантности",EXTERNAL_APPLICATION:"Внешняя ссылка",QUEUED_AWAITING_APPROVAL:"Черновик, не отправлен",COMPETENCY_MATCH_LOW:"Менее 20% компетенций",COMPETENCIES_UNRECOGNIZED:"Компетенции не распознаны",MANUAL_SCOPE_MISMATCH:"Другой формат поиска"};
 function el(tag,cls,content){const a=document.createElement(tag);if(cls)a.className=cls;if(content!==undefined)a.textContent=content;return a}
 function graphMetric(id,rows,key,color,account=false){
  const root=$(id);root.replaceChildren();
@@ -98,8 +99,19 @@ let cursor=0;const segments=[];for(const x of entries){const value=n(x.value);if
 $(id).style.background=segments.length?"conic-gradient("+segments.join(",")+")":"#e2e4e6";
 $(legendId).replaceChildren();for(const x of entries){const li=el("li");const label=el("span","",x.label);label.style.setProperty("--swatch",x.color);li.append(label,el("b","",String(n(x.value))));$(legendId).append(li)}
 }
+function showWork(scope,node,labels){
+const root=$(node);root.replaceChildren();
+if(!scope||typeof scope!=="object"){root.append(el("li","","Нет данных"));return}
+for(const [k,label] of Object.entries(labels)){
+ const v=scope[k]||{};const values=["found","queued","confirmed_cycle","confirmed_total"];
+ if(!values.every(f=>Number.isSafeInteger(v[f])&&v[f]>=0&&v[f]<=1000000)){root.append(el("li","",label+" · нет данных"));continue}
+ root.append(el("li","",label+" · "+n(v.found)+" найдено · "+n(v.queued)+" в очередь · "+n(v.confirmed_cycle)+" / "+n(v.confirmed_total)+" подтверждено"));
+}
+}
 function show(data){
 if(data.schema_version!==1)throw Error("schema");
+showWork(data.work_analytics?.format,"work-formats",{remote:"Удалёнка",hybrid:"Гибрид",office:"Офис",unknown:"Неизвестно"});
+showWork(data.work_analytics?.employment,"work-employment",{full_time:"Полная",part_time:"Подработка",project:"Проектная",unknown:"Неизвестно"});
 const counts=data.counts||{};for(const k of keys)$(k).textContent=n(counts[k]);
 for(const k of ["queue_count","confirmed_total"])$(k).textContent=n(data[k]);
 $("last_search").textContent=fmt(data.last_search_utc);
