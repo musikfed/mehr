@@ -1,27 +1,17 @@
 {
   "schema_version": 1,
-  "last_search_utc": "2026-12-26T07:38:43Z",
+  "last_search_utc": "2026-12-26T22:21:40Z",
   "next_search_utc": "2026-12-27T05:17:00Z",
   "frequency": 2,
   "actions_budget": {
     "status": "normal"
   },
   "counts": {
-    "found": 77,
+    "found": 75,
     "filtered": 31,
-    "skipped": 46,
-    "queued": 17,
+    "skipped": 44,
+    "queued": 10,
     "sent": 0
-  },
-  "queue_count": 28,
-  "confirmed_total": 0,
-  "cycle_status": "ok",
-  "mail_status": "accepted",
-  "mode": "report_only",
-  "signals": {
-    "repeat_groups": 0,
-    "long_lived": 0,
-    "external_application": 0
   },
   "history": [
     {
@@ -63,6 +53,16 @@
         "queued": 17,
         "sent": 0
       }
+    },
+    {
+      "cycle_utc": "2026-12-26T22:21:40Z",
+      "counts": {
+        "found": 75,
+        "filtered": 31,
+        "skipped": 44,
+        "queued": 10,
+        "sent": 0
+      }
     }
   ],
   "daily": [
@@ -98,10 +98,85 @@
         "queued": 17,
         "sent": 0
       }
+    },
+    {
+      "day": "2026-12-27",
+      "cycles": 1,
+      "counts": {
+        "found": 75,
+        "filtered": 31,
+        "skipped": 44,
+        "queued": 10,
+        "sent": 0
+      }
     }
   ],
+  "queue_count": 38,
+  "reasons": {
+    "FILTERED_CARD": 27,
+    "PREVIOUSLY_REPORTED_OR_RESERVED": 25,
+    "PROFILE_CAP_OR_DUPLICATE_SELECTION": 8,
+    "QUEUED_AWAITING_APPROVAL": 10,
+    "DESCRIPTION_PROFILE_MISMATCH": 3,
+    "ALREADY_RESPONDED": 1,
+    "KUBERNETES_HEAVY": 1
+  },
+  "work_analytics": {
+    "format": {
+      "remote": {
+        "found": 0,
+        "queued": 0,
+        "confirmed_cycle": 0,
+        "confirmed_total": 0
+      },
+      "hybrid": {
+        "found": 0,
+        "queued": 0,
+        "confirmed_cycle": 0,
+        "confirmed_total": 0
+      },
+      "office": {
+        "found": 0,
+        "queued": 0,
+        "confirmed_cycle": 0,
+        "confirmed_total": 0
+      },
+      "unknown": {
+        "found": 75,
+        "queued": 10,
+        "confirmed_cycle": 0,
+        "confirmed_total": 0
+      }
+    },
+    "employment": {
+      "full_time": {
+        "found": 0,
+        "queued": 0,
+        "confirmed_cycle": 0,
+        "confirmed_total": 0
+      },
+      "part_time": {
+        "found": 0,
+        "queued": 0,
+        "confirmed_cycle": 0,
+        "confirmed_total": 0
+      },
+      "project": {
+        "found": 0,
+        "queued": 0,
+        "confirmed_cycle": 0,
+        "confirmed_total": 0
+      },
+      "unknown": {
+        "found": 75,
+        "queued": 10,
+        "confirmed_cycle": 0,
+        "confirmed_total": 0
+      }
+    }
+  },
   "competition": {
-    "sample_size": 77,
+    "sample_size": 75,
     "responses_total": {
       "observed": 0,
       "median": null,
@@ -155,37 +230,51 @@
         "median": null,
         "maximum": null
       }
-    }
-  ],
-  "outcome_history": [
-    {
-      "cycle_utc": "2026-12-25T12:20:39Z",
-      "all_responses": null,
-      "rejected": 52,
-      "invited": null
     },
     {
-      "cycle_utc": "2026-12-26T07:38:43Z",
-      "all_responses": null,
-      "rejected": 51,
-      "invited": null
+      "cycle_utc": "2026-12-26T22:21:40Z",
+      "sample_size": 75,
+      "responses_total": {
+        "observed": 0,
+        "median": null,
+        "maximum": null
+      },
+      "viewing_now": {
+        "observed": 0,
+        "median": null,
+        "maximum": null
+      }
     }
   ],
-  "reasons": {
-    "FILTERED_CARD": 29,
-    "PREVIOUSLY_REPORTED_OR_RESERVED": 8,
-    "PROFILE_CAP_OR_DUPLICATE_SELECTION": 19,
-    "ALREADY_RESPONDED": 2,
-    "KUBERNETES_HEAVY": 2,
-    "QUEUED_AWAITING_APPROVAL": 17
+  "signals": {
+    "repeat_groups": 0,
+    "long_lived": 0,
+    "external_application": 0
   },
   "employer_outcomes": {
     "verified": true,
-    "rejected": 51,
+    "rejected": 49,
     "invited": null,
-    "all_visible_category": 113,
-    "all_responses": null,
+    "all_visible_category": 109,
+    "all_responses": 1,
     "combined_responses_invites": null,
+    "invitation_analytics": {
+      "observed_rows": 20,
+      "unidentified_rows": 0,
+      "own_response_verified": null,
+      "invited_observed": 0,
+      "origin": {
+        "direct": 0,
+        "after_application": 0,
+        "unknown": 0
+      },
+      "sender": {
+        "bot": 0,
+        "human": 0,
+        "unknown": 0
+      },
+      "scope": "verified_hh_cards_and_read_chats"
+    },
     "echo_replies": {
       "verified_previews": 0,
       "count": null
@@ -224,28 +313,35 @@
       "observed_rows": 20,
       "pending_dated_rows": 10,
       "complete": false,
-      "at_least_7": 5,
+      "at_least_7": 4,
       "at_least_14": 0,
       "at_least_30": 0
-    },
-    "invitation_analytics": {
-      "observed_rows": 20,
-      "unidentified_rows": 0,
-      "own_response_verified": null,
-      "invited_observed": 0,
-      "scope": "verified_hh_cards_and_read_chats",
-      "origin": {
-        "direct": 0,
-        "after_application": 0,
-        "unknown": 0
-      },
-      "sender": {
-        "bot": 0,
-        "human": 0,
-        "unknown": 0
-      }
     }
   },
+  "outcome_history": [
+    {
+      "cycle_utc": "2026-12-25T12:20:39Z",
+      "all_responses": null,
+      "rejected": 52,
+      "invited": null
+    },
+    {
+      "cycle_utc": "2026-12-26T07:38:43Z",
+      "all_responses": null,
+      "rejected": 51,
+      "invited": null
+    },
+    {
+      "cycle_utc": "2026-12-26T22:21:40Z",
+      "all_responses": 1,
+      "rejected": 49,
+      "invited": null
+    }
+  ],
+  "confirmed_total": 0,
+  "cycle_status": "ok",
+  "mail_status": "accepted",
+  "mode": "report_only",
   "actions_usage": {
     "estimated": true,
     "period": "2026-12",
