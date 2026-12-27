@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_search_utc": "2026-12-26T22:21:40Z",
-  "next_search_utc": "2026-12-27T05:17:00Z",
+  "next_search_utc": null,
   "frequency": 2,
   "actions_budget": {
     "status": "normal"
@@ -346,23 +346,23 @@
     "estimated": true,
     "period": "2026-12",
     "limit_minutes": 2000,
-    "used_minutes": 648,
-    "remaining_minutes": 1352,
-    "history_minutes": 92,
-    "raw_paid_job_minutes": 92,
-    "free_job_minutes": 457,
+    "used_minutes": 657,
+    "remaining_minutes": 1343,
+    "percent": 32.8,
+    "reset_utc": "2027-01-01T00:00:00Z",
+    "forecast": "not_expected",
+    "forecast_utc": null,
+    "history_minutes": 101,
+    "raw_paid_job_minutes": 101,
+    "free_job_minutes": 475,
+    "calibrated": true,
     "repositories": 45,
     "repositories_checked": 45,
-    "runs": 191,
-    "jobs": 300,
+    "runs": 203,
+    "jobs": 324,
     "retry_jobs": 1,
     "unknown_runner_jobs": 0,
-    "percent": 32.4,
-    "reset_utc": "2027-01-01T00:00:00Z",
-    "forecast_utc": null,
-    "checked_utc": "2026-12-26T18:07:01.922Z",
-    "forecast": "not_expected",
-    "calibrated": true,
-    "complete": true
+    "complete": true,
+    "checked_utc": "2026-12-27T06:07:03.363Z"
   }
 }
