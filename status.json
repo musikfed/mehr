@@ -426,13 +426,13 @@
   "manual_analytics": {
     "source": "owner_attested_manual",
     "complete": true,
-    "sent": 0,
-    "letters": 0,
+    "opened": 0,
+    "sent": 1,
+    "letters": 1,
     "replies": 0,
     "invited": 0,
     "rejected": 0,
-    "remaining": 47,
-    "checked_utc": "2026-12-27T18:28:30Z",
-    "opened": 0
+    "remaining": 46,
+    "checked_utc": "2026-12-27T18:32:04Z"
   }
 }
