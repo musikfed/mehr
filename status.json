@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "last_search_utc": "2026-12-27T11:46:26Z",
-  "next_search_utc": "2026-12-27T16:17:00Z",
+  "last_search_utc": "2026-12-27T17:06:20Z",
+  "next_search_utc": "2026-12-28T05:17:00Z",
   "frequency": 2,
   "actions_budget": {
     "status": "normal"
   },
   "counts": {
-    "found": 106,
-    "filtered": 64,
-    "skipped": 42,
-    "queued": 9,
+    "found": 103,
+    "filtered": 62,
+    "skipped": 41,
+    "queued": 0,
     "sent": 0
   },
   "history": [
@@ -73,6 +73,16 @@
         "queued": 9,
         "sent": 0
       }
+    },
+    {
+      "cycle_utc": "2026-12-27T17:06:20Z",
+      "counts": {
+        "found": 103,
+        "filtered": 62,
+        "skipped": 41,
+        "queued": 0,
+        "sent": 0
+      }
     }
   ],
   "daily": [
@@ -111,11 +121,11 @@
     },
     {
       "day": "2026-12-27",
-      "cycles": 2,
+      "cycles": 3,
       "counts": {
-        "found": 181,
-        "filtered": 95,
-        "skipped": 86,
+        "found": 284,
+        "filtered": 157,
+        "skipped": 127,
         "queued": 19,
         "sent": 0
       }
@@ -123,18 +133,17 @@
   ],
   "queue_count": 47,
   "reasons": {
-    "FILTERED_CARD": 58,
-    "PREVIOUSLY_REPORTED_OR_RESERVED": 32,
-    "ALREADY_RESPONDED": 1,
+    "PREVIOUSLY_REPORTED_OR_RESERVED": 40,
+    "FILTERED_CARD": 56,
     "DESCRIPTION_PROFILE_MISMATCH": 5,
-    "KUBERNETES_HEAVY": 1,
-    "QUEUED_AWAITING_APPROVAL": 9
+    "ALREADY_RESPONDED": 1,
+    "KUBERNETES_HEAVY": 1
   },
   "work_analytics": {
     "format": {
       "remote": {
-        "found": 76,
-        "queued": 9,
+        "found": 73,
+        "queued": 0,
         "confirmed_cycle": 0,
         "confirmed_total": 0
       },
@@ -166,7 +175,7 @@
       },
       "part_time": {
         "found": 4,
-        "queued": 1,
+        "queued": 0,
         "confirmed_cycle": 0,
         "confirmed_total": 0
       },
@@ -177,15 +186,15 @@
         "confirmed_total": 0
       },
       "unknown": {
-        "found": 102,
-        "queued": 8,
+        "found": 99,
+        "queued": 0,
         "confirmed_cycle": 0,
         "confirmed_total": 0
       }
     }
   },
   "competition": {
-    "sample_size": 106,
+    "sample_size": 103,
     "responses_total": {
       "observed": 0,
       "median": null,
@@ -267,6 +276,20 @@
         "median": null,
         "maximum": null
       }
+    },
+    {
+      "cycle_utc": "2026-12-27T17:06:20Z",
+      "sample_size": 103,
+      "responses_total": {
+        "observed": 0,
+        "median": null,
+        "maximum": null
+      },
+      "viewing_now": {
+        "observed": 0,
+        "median": null,
+        "maximum": null
+      }
     }
   ],
   "signals": {
@@ -276,9 +299,9 @@
   },
   "employer_outcomes": {
     "verified": true,
-    "rejected": 49,
+    "rejected": 50,
     "invited": null,
-    "all_visible_category": 104,
+    "all_visible_category": 109,
     "all_responses": null,
     "combined_responses_invites": null,
     "invitation_analytics": {
@@ -312,7 +335,7 @@
     "refusal_reasons": {
       "observed_rows": 20,
       "verified_previews": 0,
-      "count": 9,
+      "count": 8,
       "counts": {
         "position_closed": 0,
         "another_candidate": 0,
@@ -321,22 +344,22 @@
         "work_format": 0,
         "generic_refusal": 0,
         "other_explicit": 0,
-        "reason_unavailable": 9
+        "reason_unavailable": 8
       }
     },
     "status_sample": {
       "observed": 20,
-      "rejected": 9,
+      "rejected": 8,
       "invited": 0,
-      "pending": 10,
+      "pending": 11,
       "unknown": 1
     },
     "waiting": {
       "verified": true,
       "observed_rows": 20,
-      "pending_dated_rows": 10,
+      "pending_dated_rows": 11,
       "complete": false,
-      "at_least_7": 3,
+      "at_least_7": 0,
       "at_least_14": 0,
       "at_least_30": 0
     }
@@ -365,6 +388,12 @@
       "all_responses": null,
       "rejected": 49,
       "invited": null
+    },
+    {
+      "cycle_utc": "2026-12-27T17:06:20Z",
+      "all_responses": null,
+      "rejected": 50,
+      "invited": null
     }
   ],
   "confirmed_total": 0,
@@ -387,11 +416,11 @@
     "retry_jobs": 1,
     "unknown_runner_jobs": 0,
     "percent": 32.8,
+    "reset_utc": "2027-01-01T00:00:00Z",
+    "forecast_utc": null,
     "forecast": "not_expected",
     "calibrated": true,
     "complete": true,
-    "reset_utc": "2027-01-01T00:00:00Z",
-    "forecast_utc": null,
     "checked_utc": "2026-12-27T06:07:03.363Z"
   }
 }
