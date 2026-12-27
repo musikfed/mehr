@@ -422,5 +422,16 @@
     "calibrated": true,
     "complete": true,
     "checked_utc": "2026-12-27T18:11:56.665Z"
+  },
+  "manual_analytics": {
+    "source": "owner_attested_manual",
+    "complete": true,
+    "sent": 0,
+    "letters": 0,
+    "replies": 0,
+    "invited": 0,
+    "rejected": 0,
+    "remaining": 47,
+    "checked_utc": "2026-12-27T18:24:13Z"
   }
 }
