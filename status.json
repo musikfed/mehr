@@ -469,13 +469,13 @@
   "manual_analytics": {
     "source": "owner_attested_manual",
     "complete": true,
-    "opened": 7,
+    "opened": 13,
     "sent": 2,
     "letters": 2,
     "replies": 0,
     "invited": 0,
     "rejected": 0,
-    "remaining": 45,
-    "checked_utc": "2026-12-28T21:07:28Z"
+    "remaining": 39,
+    "checked_utc": "2026-12-28T22:07:27Z"
   }
 }
