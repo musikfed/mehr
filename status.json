@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_search_utc": "2026-12-28T17:14:00Z",
-  "next_search_utc": "2026-12-29T05:17:00Z",
+  "next_search_utc": "2026-12-29T06:37:00Z",
   "frequency": 2,
   "actions_budget": {
     "status": "normal"
@@ -365,9 +365,9 @@
     "closed_vacancies": {
       "observed_rows": 20,
       "verified_previews": 0,
-      "count": null,
       "employer_closed": 0,
-      "archive_only": 0
+      "archive_only": 0,
+      "count": null
     },
     "refusal_reasons": {
       "observed_rows": 20,
@@ -393,9 +393,9 @@
     },
     "waiting": {
       "verified": true,
+      "complete": false,
       "observed_rows": 20,
       "pending_dated_rows": 13,
-      "complete": false,
       "at_least_7": 2,
       "at_least_14": 0,
       "at_least_30": 0
@@ -447,24 +447,24 @@
     "estimated": true,
     "period": "2026-12",
     "limit_minutes": 2000,
-    "used_minutes": 681,
-    "remaining_minutes": 1319,
-    "history_minutes": 125,
-    "raw_paid_job_minutes": 125,
-    "free_job_minutes": 530,
+    "used_minutes": 684,
+    "remaining_minutes": 1316,
+    "history_minutes": 128,
+    "raw_paid_job_minutes": 128,
+    "free_job_minutes": 539,
     "repositories": 45,
     "repositories_checked": 45,
-    "runs": 234,
-    "jobs": 389,
+    "runs": 240,
+    "jobs": 401,
     "retry_jobs": 1,
     "unknown_runner_jobs": 0,
-    "percent": 34,
+    "percent": 34.2,
     "reset_utc": "2027-01-01T00:00:00Z",
     "forecast_utc": null,
+    "checked_utc": "2026-12-29T06:07:09.305Z",
     "forecast": "not_expected",
     "calibrated": true,
-    "complete": true,
-    "checked_utc": "2026-12-28T18:07:32.741Z"
+    "complete": true
   },
   "manual_analytics": {
     "source": "owner_attested_manual",
