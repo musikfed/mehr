@@ -492,6 +492,8 @@
     "already_contacted": 0,
     "replied": 0,
     "bounced": 0,
-    "checked_utc": "2026-12-30T08:52:00Z"
+    "checked_utc": "2026-12-30T08:52:00Z",
+    "no_response": 0,
+    "response_unverified": 0
   }
 }
