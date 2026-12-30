@@ -477,5 +477,21 @@
     "rejected": 0,
     "remaining": 39,
     "checked_utc": "2026-12-28T22:07:27Z"
+  },
+  "followup_analytics": {
+    "source": "hh_followup_review",
+    "threshold_days": 21,
+    "sample_complete": false,
+    "sample_size": 20,
+    "candidates": 0,
+    "sent": 0,
+    "pending_approval": 0,
+    "no_email": 0,
+    "archived": 0,
+    "unavailable": 0,
+    "already_contacted": 0,
+    "replied": 0,
+    "bounced": 0,
+    "checked_utc": "2026-12-30T08:52:00Z"
   }
 }
