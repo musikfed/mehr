@@ -4,7 +4,7 @@
   "next_search_utc": "2027-01-07T05:17:00Z",
   "frequency": 2,
   "actions_budget": {
-    "status": "normal"
+    "status": "unknown"
   },
   "counts": {
     "found": 106,
@@ -475,25 +475,25 @@
   },
   "actions_usage": {
     "estimated": true,
-    "period": "2026-12",
+    "period": "2027-01",
     "limit_minutes": 2000,
-    "used_minutes": 701,
-    "remaining_minutes": 1299,
-    "history_minutes": 145,
-    "raw_paid_job_minutes": 145,
-    "free_job_minutes": 581,
+    "used_minutes": 0,
+    "remaining_minutes": 2000,
+    "history_minutes": 0,
+    "raw_paid_job_minutes": 0,
+    "free_job_minutes": 0,
     "repositories": 45,
     "repositories_checked": 45,
-    "runs": 271,
-    "jobs": 460,
-    "retry_jobs": 1,
+    "runs": 0,
+    "jobs": 0,
+    "retry_jobs": 0,
     "unknown_runner_jobs": 0,
-    "percent": 35,
-    "reset_utc": "2027-01-01T00:00:00Z",
-    "forecast": "not_expected",
+    "percent": 0,
+    "reset_utc": "2027-02-01T00:00:00Z",
+    "forecast": "unknown",
     "forecast_utc": null,
-    "calibrated": true,
+    "calibrated": false,
     "complete": true,
-    "checked_utc": "2026-12-31T18:07:03.296Z"
+    "checked_utc": "2027-01-01T00:07:04.826Z"
   }
 }
